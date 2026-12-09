@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # Buffett Portfolio Dashboard — project guide for Claude Code
 
 A one-screen, interactive dashboard of Berkshire Hathaway's 13F equity portfolio (Q3 2026).

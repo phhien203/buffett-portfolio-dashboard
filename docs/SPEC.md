@@ -8,31 +8,31 @@ All UI copy is **English**, written in plain language.
 
 ## 1. Design tokens
 
-| Token | Value |
-|---|---|
-| Page background | `#F4F2EC` |
-| Card | `#FFFFFF`, border `1px #E3E0D8`, radius 12–14px |
-| Ink / muted / subtle | `#16181D` / `#555B66` / `#8A8F98` |
-| Hover row | `#F4F2EC`; selected row `#EAF0F7` |
-| Up / down (text) | `#1F5FAD` / `#9A3F12` |
-| Up / down (bars) | `#2F66AE` / `#C0622E` |
-| Live KPI on dark card | up `#9DBEEA`, down `#F0A47A` on `#16181D` |
-| Neutral company slices | `#D3D7DE` / `#E6E8EC` alternating, text `#16181D` |
-| Fonts | Be Vietnam Pro 400/500/600/700 (UI), JetBrains Mono 400/500 for figures (`tabular-nums`) |
+| Token                  | Value                                                                                    |
+| ---------------------- | ---------------------------------------------------------------------------------------- |
+| Page background        | `#F4F2EC`                                                                                |
+| Card                   | `#FFFFFF`, border `1px #E3E0D8`, radius 12–14px                                          |
+| Ink / muted / subtle   | `#16181D` / `#555B66` / `#8A8F98`                                                        |
+| Hover row              | `#F4F2EC`; selected row `#EAF0F7`                                                        |
+| Up / down (text)       | `#1F5FAD` / `#9A3F12`                                                                    |
+| Up / down (bars)       | `#2F66AE` / `#C0622E`                                                                    |
+| Live KPI on dark card  | up `#9DBEEA`, down `#F0A47A` on `#16181D`                                                |
+| Neutral company slices | `#D3D7DE` / `#E6E8EC` alternating, text `#16181D`                                        |
+| Fonts                  | Be Vietnam Pro 400/500/600/700 (UI), JetBrains Mono 400/500 for figures (`tabular-nums`) |
 
 GICS sector colours (white text must pass on all of them):
 
-| Sector | Colour | Ring short label |
-|---|---|---|
-| Financials | `#0E6F62` | Financials |
-| Information Technology | `#2B5C8F` | Info Tech |
-| Consumer Staples | `#9A6512` | Staples |
-| Communication Services | `#6A4C9C` | Comm. |
-| Energy | `#93432A` | Energy |
-| Industrials | `#4F5D6B` | Industrials |
-| Health Care | `#A23B62` | Health |
-| Consumer Discretionary | `#56661F` | Disc. |
-| Materials | `#7A5A3A` | Mat. |
+| Sector                 | Colour    | Ring short label |
+| ---------------------- | --------- | ---------------- |
+| Financials             | `#0E6F62` | Financials       |
+| Information Technology | `#2B5C8F` | Info Tech        |
+| Consumer Staples       | `#9A6512` | Staples          |
+| Communication Services | `#6A4C9C` | Comm.            |
+| Energy                 | `#93432A` | Energy           |
+| Industrials            | `#4F5D6B` | Industrials      |
+| Health Care            | `#A23B62` | Health           |
+| Consumer Discretionary | `#56661F` | Disc.            |
+| Materials              | `#7A5A3A` | Mat.             |
 
 The sector ring fill is the sector colour darkened 20% (`mix(color, black, 0.2)`). A lit company
 slice is the sector colour mixed with white at 8% or 28%, alternating by index within the sector.
@@ -56,6 +56,7 @@ slice is the sector colour mixed with white at 8% or 28%, alternating by index w
 - Below 1100 px: `height: auto`, the grid becomes one column, the chart is a 1:1 box, and the page scrolls.
 
 ### KPI strip (values computed from data)
+
 1. `$304B` — "in 30 US companies, 9 sectors"
 2. `$72/$100` — "sits in the 5 biggest companies" (top-5 entity share)
 3. `$9.6B` — "record buyback of its own shares in Q3"
@@ -83,11 +84,11 @@ slice is the sector colour mixed with white at 8% or 28%, alternating by index w
 
 State lives in the URL (TanStack Router search params) plus a local `hover`:
 
-| State | Where | Values |
-|---|---|---|
-| `sector` | search param | GICS sector id or absent (overview) |
-| `company` | search param | entityId or absent |
-| `hover` | component state | `S:<sectorId>`, `<entityId>`, or null |
+| State     | Where           | Values                                |
+| --------- | --------------- | ------------------------------------- |
+| `sector`  | search param    | GICS sector id or absent (overview)   |
+| `company` | search param    | entityId or absent                    |
+| `hover`   | component state | `S:<sectorId>`, `<entityId>`, or null |
 
 - **Active** = `hover ?? company`. `activeSector` is the hovered sector, or the active company's sector.
 - **Focus + context colouring**: company slices are neutral grey unless the view is drilled
@@ -103,6 +104,7 @@ State lives in the URL (TanStack Router search params) plus a local `hover`:
 ## 5. Panels
 
 **Detail card** (`aria-live="polite"`), driven by the focus (company › sector › whole portfolio):
+
 - Kicker: company → "Sector · Sub-industry"; sector → "GICS sector"; overview → "Overview".
 - One paragraph, plain language. For a company: "Berkshire owns 228 million shares, worth about
   $75.9 billion on 30 Sep. That is $25 of every $100 in the portfolio, and 97% of its information technology money."
@@ -129,9 +131,12 @@ Hovering one highlights that sector, and clicking drills into it. The pressed st
 
 ```ts
 interface PriceFeed {
-  subscribe(onTick: (prices: Record<string, number>, at: Date) => void): () => void;
+  subscribe(
+    onTick: (prices: Record<string, number>, at: Date) => void,
+  ): () => void
 }
 ```
+
 - `SimulatedPriceFeed({ baseline, intervalMs = 1500 })`. On every tick, for every ticker:
   `p *= 1 + (rand − 0.5) × 2 × vol + (base / p − 1) × 0.02`. Here vol is 0.0018 (0.005 for BSP).
   This is a mean-reverting random walk around the 30 Sep implied price.
