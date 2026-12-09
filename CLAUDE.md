@@ -66,6 +66,7 @@ See AGENTS.md. Notes for this repo:
 - Browser-mode tests and Playwright need Chromium (`vp run -r e2e:install`). Where it can't be
   downloaded, point both at an installed Chrome: `CHROME_PATH=/usr/bin/google-chrome vp run -r test`.
 - `BASE_PATH=/buffett-portfolio-dashboard/` builds for GitHub Pages (`.github/workflows/deploy.yml`).
+- Vercel builds from `vercel.json` at the root (pnpm 12 through corepack, output `apps/dashboard/dist`).
 - Share classes of one issuer are merged, so the UI shows 27 companies for the 30 reported positions.
 
 ## Definition of done
