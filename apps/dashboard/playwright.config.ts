@@ -12,7 +12,18 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     trace: 'on-first-retry',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    {
+      name: 'chromium',
+      use: {
+        ...devices['Desktop Chrome'],
+        // Locally you can reuse an installed Chrome: CHROME_PATH=/usr/bin/google-chrome
+        launchOptions: process.env.CHROME_PATH
+          ? { executablePath: process.env.CHROME_PATH }
+          : {},
+      },
+    },
+  ],
   webServer: {
     command: `vp build --mode development && vp preview --port ${PORT} --strictPort`,
     port: PORT,
