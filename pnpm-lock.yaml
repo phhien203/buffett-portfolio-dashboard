@@ -189,12 +189,27 @@ catalogs:
     '@babel/core':
       specifier: 8.1.5
       version: 8.1.5
+    '@buffett/data':
+      specifier: workspace:*
+      version: workspace:*
+    '@buffett/price-feed':
+      specifier: workspace:*
+      version: workspace:*
+    '@buffett/viz':
+      specifier: workspace:*
+      version: workspace:*
     '@commitlint/cli':
       specifier: 21.3.0
       version: 21.3.0
     '@commitlint/config-conventional':
       specifier: 21.3.0
       version: 21.3.0
+    '@fontsource/be-vietnam-pro':
+      specifier: 5.3.1
+      version: 5.3.1
+    '@fontsource/jetbrains-mono':
+      specifier: 5.3.1
+      version: 5.3.1
     '@playwright/test':
       specifier: 1.65.2
       version: 1.65.2
@@ -216,9 +231,15 @@ catalogs:
     '@tanstack/react-router':
       specifier: 1.171.0
       version: 1.171.0
+    '@tanstack/react-store':
+      specifier: 0.11.4
+      version: 0.11.4
     '@tanstack/router-plugin':
       specifier: 1.170.1
       version: 1.170.1
+    '@tanstack/store':
+      specifier: 0.11.3
+      version: 0.11.3
     '@testing-library/dom':
       specifier: 10.4.2
       version: 10.4.2
@@ -347,12 +368,33 @@ importers:
 
   apps/dashboard:
     dependencies:
+      '@buffett/data':
+        specifier: 'catalog:'
+        version: link:../../packages/data
+      '@buffett/price-feed':
+        specifier: 'catalog:'
+        version: link:../../packages/price-feed
+      '@buffett/viz':
+        specifier: 'catalog:'
+        version: link:../../packages/viz
+      '@fontsource/be-vietnam-pro':
+        specifier: 'catalog:'
+        version: 5.3.1
+      '@fontsource/jetbrains-mono':
+        specifier: 'catalog:'
+        version: 5.3.1
       '@tanstack/react-query':
         specifier: 'catalog:'
         version: 5.108.7(@types/react@19.3.3)(react@19.3.1)
       '@tanstack/react-router':
         specifier: 'catalog:'
         version: 1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-store':
+        specifier: 'catalog:'
+        version: 0.11.4(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/store':
+        specifier: 'catalog:'
+        version: 0.11.3
       clsx:
         specifier: 'catalog:'
         version: 2.1.1
@@ -766,6 +808,12 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@fontsource/be-vietnam-pro@5.3.1':
+    resolution: {integrity: sha512-IRgg84p2LEwImHh9JfPUdBPouFkanusHC5ADv9wabs3jhjwkOmCQuihK1SIksvgTcuP31fttcKV6ghbICE5uvw==}
+
+  '@fontsource/jetbrains-mono@5.3.1':
+    resolution: {integrity: sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -3561,6 +3609,10 @@ snapshots:
       levn: 0.4.1
 
   '@exodus/bytes@1.16.0': {}
+
+  '@fontsource/be-vietnam-pro@5.3.1': {}
+
+  '@fontsource/jetbrains-mono@5.3.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

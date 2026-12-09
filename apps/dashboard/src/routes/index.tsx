@@ -1,10 +1,15 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { HomePage, healthQueryOptions } from '@/features/home'
+import {
+  PortfolioPage,
+  portfolioQueryOptions,
+  portfolioSearch,
+} from '@/features/portfolio'
 
-// Route files stay thin: wire the URL to a feature page and prefetch its data.
+// Route files stay thin: validate the URL, prefetch the data, render the page.
 export const Route = createFileRoute('/')({
+  validateSearch: portfolioSearch,
   loader: ({ context }) =>
-    context.queryClient.ensureQueryData(healthQueryOptions()),
-  component: HomePage,
+    context.queryClient.ensureQueryData(portfolioQueryOptions()),
+  component: PortfolioPage,
 })

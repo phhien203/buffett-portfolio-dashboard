@@ -6,6 +6,8 @@ import { defineConfig } from 'vite-plus'
 import { playwright } from 'vite-plus/test/browser-playwright'
 
 export default defineConfig({
+  // GitHub Pages deploys under /<repo>/; CI sets BASE_PATH, locally it's /.
+  base: process.env.BASE_PATH ?? '/',
   plugins: [
     // Must run before the React plugin so generated route files are transformed.
     tanstackRouter({ target: 'react', autoCodeSplitting: true }),
@@ -20,7 +22,6 @@ export default defineConfig({
   test: {
     restoreMocks: true,
     env: {
-      VITE_API_URL: 'http://localhost:3000/api',
       VITE_USE_MOCKS: 'false',
     },
     // Inline projects inherit this config (plugins, resolve, env).
@@ -44,7 +45,13 @@ export default defineConfig({
           setupFiles: ['./src/test/setup.browser.ts'],
           browser: {
             enabled: true,
-            provider: playwright(),
+            provider: playwright({
+              // CI downloads Chromium; locally you can point at an installed
+              // Chrome instead: CHROME_PATH=/usr/bin/google-chrome
+              launchOptions: process.env.CHROME_PATH
+                ? { executablePath: process.env.CHROME_PATH }
+                : {},
+            }),
             headless: true,
             instances: [{ browser: 'chromium' }],
           },

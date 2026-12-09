@@ -3,6 +3,8 @@ import type { PriceFeed, Prices, RandomSource } from './types'
 export interface SimulationOptions {
   /** Starting and mean-reversion price per ticker (the 30 Sep implied price). */
   baseline: Prices
+  /** Where the walk starts (e.g. the last seeded history point). */
+  initial?: Prices
   intervalMs?: number
   /** Default per-tick volatility; overridable per ticker. */
   volatility?: number
@@ -40,6 +42,7 @@ export const stepPrices = (
 
 export const createSimulatedPriceFeed = ({
   baseline,
+  initial = baseline,
   intervalMs = 1500,
   volatility = DEFAULT_VOLATILITY,
   volatilityByTicker = {},
@@ -48,7 +51,7 @@ export const createSimulatedPriceFeed = ({
   const stepOptions = { volatility, volatilityByTicker, random }
   return {
     subscribe: (onTick) => {
-      let prices: Prices = { ...baseline }
+      let prices: Prices = { ...initial }
       const id = setInterval(() => {
         prices = stepPrices(prices, baseline, stepOptions)
         onTick({ prices, at: new Date() })
@@ -62,7 +65,7 @@ export const createSimulatedPriceFeed = ({
 export const seedHistory = (
   baseline: Prices,
   points: number,
-  options: Omit<SimulationOptions, 'baseline' | 'intervalMs'> = {},
+  options: Omit<SimulationOptions, 'baseline' | 'initial' | 'intervalMs'> = {},
 ): Prices[] => {
   const stepOptions = {
     volatility: options.volatility ?? DEFAULT_VOLATILITY,
