@@ -1,0 +1,579 @@
+{
+  "$comment": "Berkshire Hathaway 13F holdings for the quarter ended 2026-09-30. Values/weights/share changes as reported by financialtechwiz (aggregating the SEC 13F). Verify against SEC EDGAR before submission.",
+  "meta": {
+    "filer": "Berkshire Hathaway Inc",
+    "cik": "0001067983",
+    "periodEnd": "2026-09-30",
+    "filedOn": "2026-11-16",
+    "totalValueUsd": 304200000000,
+    "positions": 30,
+    "priorQuarterTotalUsd": 299300000000,
+    "q3BuybackUsd": 9600000000,
+    "q3StocksBoughtUsd": 2370000000,
+    "q3StocksSoldUsd": 2790000000,
+    "notes": [
+      "13F covers US-listed equities only; excludes foreign holdings (e.g. Japanese trading houses), cash and wholly owned subsidiaries.",
+      "Buyback, bought/sold totals are from press coverage of the 10-Q, not the 13F."
+    ]
+  },
+  "sources": {
+    "holdings": "https://www.financialtechwiz.com/investors/berkshire-hathaway/13f/2026-q3/",
+    "edgar": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001067983&type=13F-HR",
+    "buyback": "https://acquirersmultiple.com/2026/05/greg-abels-berkshire-hathaway-portfolio-biggest-buys-sells-and-top-holdings-revealed/",
+    "sp500": "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+    "sp400": "https://en.wikipedia.org/wiki/List_of_S%26P_400_companies",
+    "sws_llyv": "https://simplywall.st/stocks/us/media/nasdaq-llyv.a/liberty-live-holdings/information",
+    "snowball_bsp": "https://snowball-analytics.com/public/asset/BSP.NASDAQ.USD"
+  },
+  "holdings": [
+    {
+      "ticker": "AAPL",
+      "issuer": "Apple Inc",
+      "entityId": "AAPL",
+      "displayName": "Apple",
+      "shortLabel": "Apple",
+      "shares": 227920000,
+      "valueUsd": 75900000000,
+      "weightPct": 24.95,
+      "q3ShareChange": {
+        "type": "unchanged"
+      },
+      "gics": {
+        "sector": "Information Technology",
+        "subIndustry": "Technology Hardware, Storage & Peripherals",
+        "source": "sp500"
+      }
+    },
+    {
+      "ticker": "AXP",
+      "issuer": "American Express Co",
+      "entityId": "AXP",
+      "displayName": "American Express",
+      "shortLabel": "AmEx",
+      "shares": 151610000,
+      "valueUsd": 46100000000,
+      "weightPct": 15.16,
+      "q3ShareChange": {
+        "type": "unchanged"
+      },
+      "gics": {
+        "sector": "Financials",
+        "subIndustry": "Consumer Finance",
+        "source": "sp500"
+      }
+    },
+    {
+      "ticker": "KO",
+      "issuer": "Coca-Cola Co",
+      "entityId": "KO",
+      "displayName": "Coca-Cola",
+      "shortLabel": "Coca-Cola",
+      "shares": 400000000,
+      "valueUsd": 34430000000,
+      "weightPct": 11.32,
+      "q3ShareChange": {
+        "type": "unchanged"
+      },
+      "gics": {
+        "sector": "Consumer Staples",
+        "subIndustry": "Soft Drinks & Non-alcoholic Beverages",
+        "source": "sp500"
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "issuer": "Alphabet Inc (Class A)",
+      "entityId": "ALPH",
+      "displayName": "Alphabet (Google)",
+      "shortLabel": "Alphabet",
+      "shares": 78790000,
+      "valueUsd": 27110000000,
+      "weightPct": 8.91,
+      "q3ShareChange": {
+        "type": "unchanged"
+      },
+      "gics": {
+        "sector": "Communication Services",
+        "subIndustry": "Interactive Media & Services",
+        "source": "sp500"
+      }
+    },
+    {
+      "ticker": "BAC",
+      "issuer": "Bank of America Corp",
+      "entityId": "BAC",
+      "displayName": "Bank of America",
+      "shortLabel": "BofA",
+      "shares": 455860000,
+      "valueUsd": 24810000000,
+      "weightPct": 8.16,
+      "q3ShareChange": {
+        "type": "trimmed",
+        "pct": -5.7
+      },
+      "gics": {
+        "sector": "Financials",
+        "subIndustry": "Diversified Banks",
+        "source": "sp500"
+      }
+    },
+    {
+      "ticker": "CVX",
+      "issuer": "Chevron Corp",
+      "entityId": "CVX",
+      "displayName": "Chevron",
+      "shortLabel": "Chevron",
+      "shares": 84380000,
+      "valueUsd": 17230000000,
+      "weightPct": 5.66,
+      "q3ShareChange": {
+        "type": "unchanged"
+      },
+      "gics": {
+        "sector": "Energy",
+        "subIndustry": "Integrated Oil & Gas",
+        "source": "sp500"
+      }
+    },
+    {
+      "ticker": "OXY",
+      "issuer": "Occidental Petroleum Corp",
+      "entityId": "OXY",
+      "displayName": "Occidental Petroleum",
+      "shortLabel": "Occidental",
+      "shares": 264940000,
+      "valueUsd": 14660000000,
+      "weightPct": 4.82,
+      "q3ShareChange": {
+        "type": "unchanged"
+      },
+      "gics": {
+        "sector": "Energy",
+        "subIndustry": "Oil & Gas Exploration & Production",
+        "source": "sp500"
+      }
+    },
+    {
+      "ticker": "MCO",
+      "issuer": "Moody’s Corp",
+      "entityId": "MCO",
+      "displayName": "Moody’s",
+      "shortLabel": "Moody’s",
+      "shares": 24670000,
+      "valueUsd": 11200000000,
+      "weightPct": 3.68,
+      "q3ShareChange": {
+        "type": "unchanged"
+      },
+      "gics": {
+        "sector": "Financials",
+        "subIndustry": "Financial Exchanges & Data",
+        "source": "sp500"
+      }
+    },
+    {
+      "ticker": "CB",
+      "issuer": "Chubb Ltd",
+      "entityId": "CB",
+      "displayName": "Chubb",
+      "shortLabel": "Chubb",
+      "shares": 34250000,
+      "valueUsd": 11140000000,
+      "weightPct": 3.66,
+      "q3ShareChange": {
+        "type": "unchanged"
+      },
+      "gics": {
+        "sector": "Financials",
+        "subIndustry": "Property & Casualty Insurance",
+        "source": "sp500"
+      }
+    },
+    {
+      "ticker": "GOOG",
+      "issuer": "Alphabet Inc (Class C)",
+      "entityId": "ALPH",
+      "displayName": "Alphabet (Google)",
+      "shortLabel": "Alphabet",
+      "shares": 27190000,
+      "valueUsd": 9260000000,
+      "weightPct": 3.05,
+      "q3ShareChange": {
+        "type": "unchanged"
+      },
+      "gics": {
+        "sector": "Communication Services",
+        "subIndustry": "Interactive Media & Services",
+        "source": "sp500"
+      }
+    },
+    {
+      "ticker": "KHC",
+      "issuer": "Kraft Heinz Co",
+      "entityId": "KHC",
+      "displayName": "Kraft Heinz",
+      "shortLabel": "Kraft Heinz",
+      "shares": 325630000,
+      "valueUsd": 7400000000,
+      "weightPct": 2.43,
+      "q3ShareChange": {
+        "type": "unchanged"
+      },
+      "gics": {
+        "sector": "Consumer Staples",
+        "subIndustry": "Packaged Foods & Meats",
+        "source": "sp500"
+      }
+    },
+    {
+      "ticker": "DAL",
+      "issuer": "Delta Air Lines Inc",
+      "entityId": "DAL",
+      "displayName": "Delta Air Lines",
+      "shortLabel": "Delta",
+      "shares": 64450000,
+      "valueUsd": 5380000000,
+      "weightPct": 1.77,
+      "q3ShareChange": {
+        "type": "added",
+        "pct": 12.4
+      },
+      "gics": {
+        "sector": "Industrials",
+        "subIndustry": "Passenger Airlines",
+        "source": "sp500"
+      }
+    },
+    {
+      "ticker": "DVA",
+      "issuer": "DaVita Inc",
+      "entityId": "DVA",
+      "displayName": "DaVita",
+      "shortLabel": "DaVita",
+      "shares": 28700000,
+      "valueUsd": 5020000000,
+      "weightPct": 1.65,
+      "q3ShareChange": {
+        "type": "unchanged"
+      },
+      "gics": {
+        "sector": "Health Care",
+        "subIndustry": "Health Care Services",
+        "source": "sp500"
+      }
+    },
+    {
+      "ticker": "SIRI",
+      "issuer": "SiriusXM Holdings Inc",
+      "entityId": "SIRI",
+      "displayName": "SiriusXM",
+      "shortLabel": "SiriusXM",
+      "shares": 124810000,
+      "valueUsd": 3230000000,
+      "weightPct": 1.06,
+      "q3ShareChange": {
+        "type": "unchanged"
+      },
+      "gics": {
+        "sector": "Communication Services",
+        "subIndustry": "Broadcasting",
+        "source": "sp400"
+      }
+    },
+    {
+      "ticker": "LEN",
+      "issuer": "Lennar Corp (Class A)",
+      "entityId": "LEN",
+      "displayName": "Lennar",
+      "shortLabel": "Lennar",
+      "shares": 26030000,
+      "valueUsd": 2120000000,
+      "weightPct": 0.7,
+      "q3ShareChange": {
+        "type": "added",
+        "pct": 98.6
+      },
+      "gics": {
+        "sector": "Consumer Discretionary",
+        "subIndustry": "Homebuilding",
+        "source": "sp500"
+      }
+    },
+    {
+      "ticker": "KR",
+      "issuer": "Kroger Co",
+      "entityId": "KR",
+      "displayName": "Kroger",
+      "shortLabel": "Kroger",
+      "shares": 35000000,
+      "valueUsd": 2050000000,
+      "weightPct": 0.67,
+      "q3ShareChange": {
+        "type": "trimmed",
+        "pct": -10.3
+      },
+      "gics": {
+        "sector": "Consumer Staples",
+        "subIndustry": "Food Retail",
+        "source": "sp500"
+      }
+    },
+    {
+      "ticker": "VRSN",
+      "issuer": "VeriSign Inc",
+      "entityId": "VRSN",
+      "displayName": "VeriSign",
+      "shortLabel": "VeriSign",
+      "shares": 5920000,
+      "valueUsd": 1670000000,
+      "weightPct": 0.55,
+      "q3ShareChange": {
+        "type": "trimmed",
+        "pct": -34.1
+      },
+      "gics": {
+        "sector": "Information Technology",
+        "subIndustry": "Internet Services & Infrastructure",
+        "source": "sp500"
+      }
+    },
+    {
+      "ticker": "LLYVK",
+      "issuer": "Liberty Live Holdings (Series C)",
+      "entityId": "LLYV",
+      "displayName": "Liberty Live",
+      "shortLabel": "Liberty Live",
+      "shares": 10590000,
+      "valueUsd": 1030000000,
+      "weightPct": 0.34,
+      "q3ShareChange": {
+        "type": "unchanged"
+      },
+      "gics": {
+        "sector": "Communication Services",
+        "subIndustry": "Movies & Entertainment",
+        "source": "sws_llyv"
+      }
+    },
+    {
+      "ticker": "ALLY",
+      "issuer": "Ally Financial Inc",
+      "entityId": "ALLY",
+      "displayName": "Ally Financial",
+      "shortLabel": "Ally",
+      "shares": 27000000,
+      "valueUsd": 1020000000,
+      "weightPct": 0.33,
+      "q3ShareChange": {
+        "type": "unchanged"
+      },
+      "gics": {
+        "sector": "Financials",
+        "subIndustry": "Consumer Finance",
+        "source": "sp400"
+      }
+    },
+    {
+      "ticker": "NYT",
+      "issuer": "New York Times Co",
+      "entityId": "NYT",
+      "displayName": "The New York Times",
+      "shortLabel": "NYT",
+      "shares": 15700000,
+      "valueUsd": 1000000000,
+      "weightPct": 0.33,
+      "q3ShareChange": {
+        "type": "unchanged"
+      },
+      "gics": {
+        "sector": "Communication Services",
+        "subIndustry": "Publishing",
+        "source": "sp400"
+      }
+    },
+    {
+      "ticker": "BSP",
+      "issuer": "Bending Spoons SpA",
+      "entityId": "BSP",
+      "displayName": "Bending Spoons",
+      "shortLabel": "B. Spoons",
+      "shares": 20690000,
+      "valueUsd": 689400000,
+      "weightPct": 0.23,
+      "q3ShareChange": {
+        "type": "new"
+      },
+      "gics": {
+        "sector": "Information Technology",
+        "subIndustry": "Application Software",
+        "source": "snowball_bsp"
+      }
+    },
+    {
+      "ticker": "LLYVA",
+      "issuer": "Liberty Live Holdings (Series A)",
+      "entityId": "LLYV",
+      "displayName": "Liberty Live",
+      "shortLabel": "Liberty Live",
+      "shares": 4990000,
+      "valueUsd": 471900000,
+      "weightPct": 0.16,
+      "q3ShareChange": {
+        "type": "unchanged"
+      },
+      "gics": {
+        "sector": "Communication Services",
+        "subIndustry": "Movies & Entertainment",
+        "source": "sws_llyv"
+      }
+    },
+    {
+      "ticker": "NUE",
+      "issuer": "Nucor Corp",
+      "entityId": "NUE",
+      "displayName": "Nucor",
+      "shortLabel": "Nucor",
+      "shares": 1580000,
+      "valueUsd": 369500000,
+      "weightPct": 0.12,
+      "q3ShareChange": {
+        "type": "trimmed",
+        "pct": -14.9
+      },
+      "gics": {
+        "sector": "Materials",
+        "subIndustry": "Steel",
+        "source": "sp500"
+      }
+    },
+    {
+      "ticker": "LPX",
+      "issuer": "Louisiana-Pacific Corp",
+      "entityId": "LPX",
+      "displayName": "Louisiana-Pacific",
+      "shortLabel": "La-Pacific",
+      "shares": 5660000,
+      "valueUsd": 365700000,
+      "weightPct": 0.12,
+      "q3ShareChange": {
+        "type": "unchanged"
+      },
+      "gics": {
+        "sector": "Industrials",
+        "subIndustry": "Building Products",
+        "source": "sp400"
+      }
+    },
+    {
+      "ticker": "COF",
+      "issuer": "Capital One Financial Corp",
+      "entityId": "COF",
+      "displayName": "Capital One",
+      "shortLabel": "Cap One",
+      "shares": 1150000,
+      "valueUsd": 222000000,
+      "weightPct": 0.07,
+      "q3ShareChange": {
+        "type": "trimmed",
+        "pct": -61.7
+      },
+      "gics": {
+        "sector": "Financials",
+        "subIndustry": "Consumer Finance",
+        "source": "sp500"
+      }
+    },
+    {
+      "ticker": "M",
+      "issuer": "Macy’s Inc",
+      "entityId": "M",
+      "displayName": "Macy’s",
+      "shortLabel": "Macy’s",
+      "shares": 7540000,
+      "valueUsd": 171700000,
+      "weightPct": 0.06,
+      "q3ShareChange": {
+        "type": "added",
+        "pct": 2.6
+      },
+      "gics": {
+        "sector": "Consumer Discretionary",
+        "subIndustry": "Broadline Retail",
+        "source": "sp400"
+      }
+    },
+    {
+      "ticker": "NVR",
+      "issuer": "NVR Inc",
+      "entityId": "NVR",
+      "displayName": "NVR",
+      "shortLabel": "NVR",
+      "shares": 11112,
+      "valueUsd": 68400000,
+      "weightPct": 0.02,
+      "q3ShareChange": {
+        "type": "unchanged"
+      },
+      "gics": {
+        "sector": "Consumer Discretionary",
+        "subIndustry": "Homebuilding",
+        "source": "sp500"
+      }
+    },
+    {
+      "ticker": "LEN.B",
+      "issuer": "Lennar Corp (Class B)",
+      "entityId": "LEN",
+      "displayName": "Lennar",
+      "shortLabel": "Lennar",
+      "shares": 553000,
+      "valueUsd": 44200000,
+      "weightPct": 0.01,
+      "q3ShareChange": {
+        "type": "added",
+        "pct": 85.5
+      },
+      "gics": {
+        "sector": "Consumer Discretionary",
+        "subIndustry": "Homebuilding",
+        "source": "sp500"
+      }
+    },
+    {
+      "ticker": "JEF",
+      "issuer": "Jefferies Financial Group Inc",
+      "entityId": "JEF",
+      "displayName": "Jefferies",
+      "shortLabel": "Jefferies",
+      "shares": 433558,
+      "valueUsd": 19800000,
+      "weightPct": 0.01,
+      "q3ShareChange": {
+        "type": "unchanged"
+      },
+      "gics": {
+        "sector": "Financials",
+        "subIndustry": "Multi-Sector Holdings",
+        "source": "sp400"
+      }
+    },
+    {
+      "ticker": "DHI",
+      "issuer": "D.R. Horton Inc",
+      "entityId": "DHI",
+      "displayName": "D.R. Horton",
+      "shortLabel": "DR Horton",
+      "shares": 3564,
+      "valueUsd": 487000,
+      "weightPct": 0.0,
+      "q3ShareChange": {
+        "type": "unchanged"
+      },
+      "gics": {
+        "sector": "Consumer Discretionary",
+        "subIndustry": "Homebuilding",
+        "source": "sp500"
+      }
+    }
+  ]
+}

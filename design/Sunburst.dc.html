@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buffett portfolio, sunburst view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0;background:#F4F2EC}
+a{color:#0E6F62}a:hover{color:#09493F}
+.num{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(14,111,98,.5)}70%{box-shadow:0 0 0 8px rgba(14,111,98,0)}100%{box-shadow:0 0 0 0 rgba(14,111,98,0)}}
+.dot{animation:pulse 1.6s infinite}
+button{font-family:inherit}
+.seg{cursor:pointer;transition:opacity .15s}
+.li:hover{background:#F4F2EC}
+@media (max-width: 1100px){.fit{height:auto!important;overflow:visible!important}.cols{grid-template-columns:minmax(0,1fr)!important}.chartbox{aspect-ratio:1/1}}
+</style>
+</helmet>
+<div class="fit" style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #16181D; background: #F4F2EC; height: 100vh; min-height: 720px; box-sizing: border-box; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; flex: none">
+  <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+    <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #0E6F62">Warren Buffett’s Berkshire Hathaway · 13F, Jul–Sep 2026</div>
+    <h1 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700">Where does Berkshire put its $304 billion?</h1>
+  </div>
+  <div style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #E3E0D8; border-radius: 999px; padding: 6px 12px; font-size: 12px">
+    <span class="dot" style="width: 8px; height: 8px; border-radius: 50%; background: #0E6F62"></span>
+    <span style="font-weight: 600">Live (simulated)</span>
+    <span class="num" style="color: #555B66">{{clock}}</span>
+  </div>
+</header>
+
+<section aria-label="Key numbers" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; flex: none">
+  <div style="background: #FFFFFF; border: 1px solid #E3E0D8; border-radius: 12px; padding: 10px 16px; display: flex; align-items: baseline; gap: 10px">
+    <span class="num" style="font-size: 22px; font-weight: 500; white-space: nowrap">$304B</span>
+    <span style="font-size: 12px; color: #555B66">in 30 US companies, 9 sectors</span>
+  </div>
+  <div style="background: #FFFFFF; border: 1px solid #E3E0D8; border-radius: 12px; padding: 10px 16px; display: flex; align-items: baseline; gap: 10px">
+    <span class="num" style="font-size: 22px; font-weight: 500; white-space: nowrap">$72/$100</span>
+    <span style="font-size: 12px; color: #555B66">sits in the 5 biggest companies</span>
+  </div>
+  <div style="background: #FFFFFF; border: 1px solid #E3E0D8; border-radius: 12px; padding: 10px 16px; display: flex; align-items: baseline; gap: 10px">
+    <span class="num" style="font-size: 22px; font-weight: 500; white-space: nowrap">$9.6B</span>
+    <span style="font-size: 12px; color: #555B66">record buyback of its own shares in Q3</span>
+  </div>
+  <div style="background: #16181D; color: #FFFFFF; border-radius: 12px; padding: 10px 16px; display: flex; align-items: baseline; gap: 10px">
+    <span class="num" style="font-size: 22px; font-weight: 500; white-space: nowrap; color: {{totColor}}">{{totChg}}</span>
+    <span style="font-size: 12px; color: #C9CDD4">portfolio value since 30 Sep</span>
+  </div>
+</section>
+
+<main class="cols" style="flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 14px">
+
+  <div style="min-height: 0; background: #FFFFFF; border: 1px solid #E3E0D8; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; flex: none">
+      <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 6px; font-size: 13px">
+        <button onClick="{{goAll}}" style="min-height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: {{crumbBg}}; font-size: 13px; font-weight: 600; color: #16181D; cursor: pointer">All sectors</button>
+        <sc-if value="{{drilled}}" hint-placeholder-val="{{ false }}">
+          <span aria-hidden="true" style="color: #8A8F98">›</span>
+          <span style="font-weight: 700; padding: 0 4px">{{drillName}}</span>
+        </sc-if>
+      </nav>
+      <span style="font-size: 11px; color: #555B66">Inner ring: companies · outer ring: GICS sectors</span>
+    </div>
+    <div class="chartbox" style="flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center">
+      <div style="position: relative; height: 100%; max-width: 100%; aspect-ratio: 1 / 1">
+        <svg viewBox="0 0 600 600" role="img" aria-label="{{chartAria}}" onMouseLeave="{{clearHover}}" style="width: 100%; height: 100%; display: block">
+          <sc-for list="{{inner}}" as="s" hint-placeholder-count="6">
+            <path class="seg" d="{{s.d}}" fill="{{s.fill}}" stroke="#FFFFFF" stroke-width="2" opacity="{{s.op}}" onClick="{{s.click}}" onMouseEnter="{{s.hover}}"></path>
+          </sc-for>
+          <sc-for list="{{outer}}" as="o" hint-placeholder-count="24">
+            <path class="seg" d="{{o.d}}" fill="{{o.fill}}" stroke="#FFFFFF" stroke-width="1.5" opacity="{{o.op}}" onClick="{{o.click}}" onMouseEnter="{{o.hover}}"></path>
+          </sc-for>
+          <sc-for list="{{innerLabels}}" as="l" hint-placeholder-count="4">
+            <text x="{{l.x}}" y="{{l.y}}" transform="rotate({{l.rot}} {{l.x}} {{l.y}})" text-anchor="middle" dominant-baseline="middle" fill="#FFFFFF" font-size="13" font-weight="700" style="pointer-events: none">{{l.text}}</text>
+          </sc-for>
+          <sc-for list="{{outerLabels}}" as="l" hint-placeholder-count="10">
+            <text x="{{l.x}}" y="{{l.y}}" text-anchor="middle" dominant-baseline="middle" fill="{{l.fill}}" font-size="11" font-weight="600" style="pointer-events: none">{{l.text}}</text>
+          </sc-for>
+          <sc-for list="{{marks}}" as="m" hint-placeholder-count="6">
+            <text x="{{m.x}}" y="{{m.y}}" text-anchor="middle" dominant-baseline="middle" fill="{{m.fill}}" font-size="11" font-weight="700" style="pointer-events: none">{{m.sym}}</text>
+          </sc-for>
+        </svg>
+        <div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 29%; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none">
+          <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #555B66">{{center.kicker}}</div>
+          <div style="font-size: 14px; font-weight: 700; line-height: 1.2">{{center.name}}</div>
+          <div class="num" style="font-size: 20px; font-weight: 500">{{center.value}}</div>
+          <div style="font-size: 11px; color: #555B66; line-height: 1.3">{{center.share}}</div>
+          <div class="num" style="font-size: 11px; font-weight: 600; color: {{center.color}}">{{center.chg}}</div>
+        </div>
+      </div>
+    </div>
+    <div role="group" aria-label="Sector colours" onMouseLeave="{{clearHover}}" style="flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 8px; border-top: 1px solid #EFECE5; padding-top: 8px">
+      <sc-for list="{{legend}}" as="g" hint-placeholder-count="9">
+        <button onClick="{{g.click}}" onMouseEnter="{{g.hover}}" aria-pressed="{{g.on}}" style="display: flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 6px; border: 0; border-radius: 6px; background: {{g.bg}}; opacity: {{g.op}}; cursor: pointer; text-align: left; color: #16181D; min-width: 0">
+          <span style="width: 12px; height: 12px; border-radius: 3px; background: {{g.color}}; flex: none"></span>
+          <span style="font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0">{{g.name}}</span>
+          <span class="num" style="font-size: 11px; color: #555B66">{{g.pct}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; font-size: 11px; color: #3A3F48; flex: none">
+      <span>Last quarter: <strong style="color: #1F5FAD">▲</strong> bought more</span>
+      <span><strong style="color: #9A3F12">▼</strong> sold some</span>
+      <span><strong>★</strong> new</span>
+      <span>· hover a sector to colour its companies</span>
+    </div>
+  </div>
+
+  <div style="min-height: 0; display: flex; flex-direction: column; gap: 14px">
+    <div aria-live="polite" style="flex: none; background: #FFFFFF; border: 1px solid #E3E0D8; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; align-items: center; gap: 8px; min-width: 0">
+        <span style="width: 10px; height: 10px; border-radius: 3px; background: {{card.color}}; flex: none"></span>
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #555B66; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{card.kicker}}</span>
+      </div>
+      <div style="font-size: 18px; font-weight: 700; line-height: 1.2">{{card.name}}</div>
+      <p style="margin: 0; font-size: 13px; line-height: 1.5">{{card.line1}} {{card.line2}}</p>
+      <div style="background: #F4F2EC; border-radius: 8px; padding: 6px 10px">
+        <div style="display: flex; justify-content: space-between; font-size: 11px; color: #555B66"><span>Value, last few minutes</span><span class="num" style="color: {{card.chgColor}}; font-weight: 600">{{card.chg}}</span></div>
+        <svg viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="{{card.sparkAria}}" style="width: 100%; height: 40px; display: block; margin-top: 4px">
+          <line x1="0" x2="300" y1="{{card.baseY}}" y2="{{card.baseY}}" stroke="#8A8F98" stroke-width="1" stroke-dasharray="4 4"></line>
+          <polyline points="{{card.points}}" fill="none" stroke="{{card.chgColor}}" stroke-width="2" vector-effect="non-scaling-stroke"></polyline>
+        </svg>
+      </div>
+      <p style="margin: 0; font-size: 12px; color: #555B66">{{card.footLabel}} <strong style="color: #16181D">{{card.foot}}</strong></p>
+    </div>
+    <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; background: #FFFFFF; border: 1px solid #E3E0D8; border-radius: 14px; padding: 10px 8px; display: flex; flex-direction: column; gap: 2px">
+      <h2 style="margin: 2px 8px 6px; font-size: 13px; font-weight: 700">{{listTitle}}</h2>
+      <sc-for list="{{list}}" as="r" hint-placeholder-count="9">
+        <button class="li" onClick="{{r.click}}" onMouseEnter="{{r.hover}}" aria-pressed="{{r.on}}" style="flex: none; display: grid; grid-template-columns: 10px minmax(0, 1fr) 60px 52px 14px; align-items: center; gap: 8px; min-height: 40px; padding: 0 8px; border: 0; border-radius: 8px; background: {{r.bg}}; text-align: left; cursor: pointer; color: #16181D">
+          <span style="width: 10px; height: 10px; border-radius: 3px; background: {{r.color}}"></span>
+          <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+            <span style="font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span>
+            <span style="height: 4px; background: #EFECE5; border-radius: 2px; overflow: hidden; display: block"><span style="display: block; height: 100%; width: {{r.bar}}%; background: {{r.color}}"></span></span>
+          </span>
+          <span class="num" style="font-size: 11px; text-align: right">{{r.value}}</span>
+          <span class="num" style="font-size: 11px; text-align: right; color: {{r.chgColor}}">{{r.chg}}</span>
+          <span style="font-size: 11px; font-weight: 700; color: {{r.markColor}}; text-align: center">{{r.mark}}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="min-height: 0; display: flex; flex-direction: column; gap: 14px">
+    <section aria-label="Today's movers" style="flex: none; background: #FFFFFF; border: 1px solid #E3E0D8; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 700">Who moved the portfolio today?</h2>
+        <span class="num" style="font-size: 13px; font-weight: 600; color: {{moversTotalColor}}; white-space: nowrap">{{moversTotal}}</span>
+      </div>
+      <p style="margin: 0; font-size: 12px; color: #555B66; line-height: 1.4">Dollars gained or lost since 30 Sep. Big companies moving a little often matter most.</p>
+      <div style="display: grid; grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr); font-size: 11px; font-weight: 600">
+        <span></span><span style="text-align: right; padding-right: 6px; color: #9A3F12">◀ lost</span><span style="padding-left: 6px; color: #1F5FAD">gained ▶</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <sc-for list="{{movers}}" as="m" hint-placeholder-count="8">
+          <button class="li" onClick="{{m.click}}" aria-label="{{m.aria}}" style="display: grid; grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: 30px; padding: 0; border: 0; border-radius: 6px; background: transparent; cursor: pointer; text-align: left; color: #16181D">
+            <span style="display: flex; align-items: center; gap: 6px; padding-left: 4px; font-size: 12px; font-weight: 600; min-width: 0"><span style="width: 8px; height: 8px; border-radius: 2px; background: {{m.color}}; flex: none"></span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.name}}</span></span>
+            <span style="display: flex; justify-content: flex-end; align-items: center; gap: 4px; border-right: 1px solid #8A8F98; height: 20px">
+              <span class="num" style="font-size: 10px; color: #9A3F12">{{m.negLabel}}</span>
+              <span style="height: 14px; width: {{m.neg}}%; background: #C0622E; border-radius: 3px 0 0 3px; display: block"></span>
+            </span>
+            <span style="display: flex; justify-content: flex-start; align-items: center; gap: 4px; height: 20px">
+              <span style="height: 14px; width: {{m.pos}}%; background: #2F66AE; border-radius: 0 3px 3px 0; display: block"></span>
+              <span class="num" style="font-size: 10px; color: #1F5FAD">{{m.posLabel}}</span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+
+    <section aria-label="Last quarter at a glance" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; background: #FFFFFF; border: 1px solid #E3E0D8; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 700">Last quarter (Jul–Sep) at a glance</h2>
+      <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #3A3F48"><strong>★ New:</strong> Bending Spoons, owner of apps like Vimeo, Eventbrite and AOL.</p>
+      <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #3A3F48"><strong style="color: #1F5FAD">▲ Bought more:</strong> Lennar (almost doubled), Delta (+12%), Macy’s (+3%).</p>
+      <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #3A3F48"><strong style="color: #9A3F12">▼ Sold some:</strong> Capital One (−62%), VeriSign (−34%), Nucor (−15%), Kroger (−10%), Bank of America (−6%). Nothing sold completely.</p>
+      <p style="margin: auto 0 0; font-size: 10px; line-height: 1.5; color: #555B66">Source: Berkshire’s 13F, values at 30 Sep 2026 (filed 16 Nov 2026). Sectors: GICS via S&amp;P 500/400 lists, S&amp;P Global (Simply Wall St) and Snowball Analytics. Live prices simulated.</p>
+    </section>
+  </div>
+</main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"liveFeed":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":900}}'>
+var RAW = [
+  ['AAPL',227.92,75.90],['AXP',151.61,46.10],['KO',400.00,34.43],['GOOGL',78.79,27.11],['BAC',455.86,24.81],
+  ['CVX',84.38,17.23],['OXY',264.94,14.66],['MCO',24.67,11.20],['CB',34.25,11.14],['GOOG',27.19,9.26],
+  ['KHC',325.63,7.40],['DAL',64.45,5.38],['DVA',28.70,5.02],['SIRI',124.81,3.23],['LEN',26.03,2.12],
+  ['KR',35.00,2.05],['VRSN',5.92,1.67],['LLYVK',10.59,1.03],['ALLY',27.00,1.02],['NYT',15.70,1.00],
+  ['BSP',20.69,0.6894],['LLYVA',4.99,0.4719],['NUE',1.58,0.3695],['LPX',5.66,0.3657],['COF',1.15,0.2220],
+  ['M',7.54,0.1717],['NVR',0.011112,0.0684],['LEN.B',0.553,0.0442],['JEF',0.433558,0.0198],['DHI',0.003564,0.000487]
+];
+var STK = {};
+RAW.forEach(function (r) { STK[r[0]] = { s: r[1], v: r[2], base: r[2] * 1000 / r[1] }; });
+var TOTAL = 304.2;
+// GICS sector and sub-industry per company. Sources: S&P 500 and S&P 400 constituent lists (Wikipedia),
+// S&P Global data via Simply Wall St (Liberty Live), Snowball Analytics (Bending Spoons).
+var SECTORS = [
+  { k: 'it', name: 'Information Technology', short: 'Info Tech', color: '#2B5C8F', about: 'phones, software and internet infrastructure', ents: [
+    ['AAPL','Apple','Apple',['AAPL'],0,'Technology Hardware, Storage & Peripherals'],['VRSN','VeriSign','VeriSign',['VRSN'],-34.1,'Internet Services & Infrastructure'],['BSP','B. Spoons','Bending Spoons',['BSP'],'new','Application Software'] ] },
+  { k: 'fin', name: 'Financials', short: 'Financials', color: '#0E6F62', about: 'credit cards, banks, insurance and credit ratings', ents: [
+    ['AXP','AmEx','American Express',['AXP'],0,'Consumer Finance'],['BAC','BofA','Bank of America',['BAC'],-5.7,'Diversified Banks'],['MCO','Moody\u2019s','Moody\u2019s',['MCO'],0,'Financial Exchanges & Data'],['CB','Chubb','Chubb',['CB'],0,'Property & Casualty Insurance'],['ALLY','Ally','Ally Financial',['ALLY'],0,'Consumer Finance'],['COF','Cap One','Capital One',['COF'],-61.7,'Consumer Finance'],['JEF','Jefferies','Jefferies',['JEF'],0,'Multi-Sector Holdings'] ] },
+  { k: 'staples', name: 'Consumer Staples', short: 'Staples', color: '#9A6512', about: 'drinks, packaged food and supermarkets', ents: [
+    ['KO','Coca-Cola','Coca-Cola',['KO'],0,'Soft Drinks & Non-alcoholic Beverages'],['KHC','Kraft Heinz','Kraft Heinz',['KHC'],0,'Packaged Foods & Meats'],['KR','Kroger','Kroger',['KR'],-10.3,'Food Retail'] ] },
+  { k: 'comm', name: 'Communication Services', short: 'Comm.', color: '#6A4C9C', about: 'search and online ads, radio, live events and news', ents: [
+    ['ALPH','Alphabet','Alphabet (Google)',['GOOGL','GOOG'],0,'Interactive Media & Services'],['SIRI','SiriusXM','SiriusXM',['SIRI'],0,'Broadcasting'],['LLYV','Liberty Live','Liberty Live',['LLYVK','LLYVA'],0,'Movies & Entertainment'],['NYT','NYT','The New York Times',['NYT'],0,'Publishing'] ] },
+  { k: 'energy', name: 'Energy', short: 'Energy', color: '#93432A', about: 'oil and gas producers', ents: [
+    ['CVX','Chevron','Chevron',['CVX'],0,'Integrated Oil & Gas'],['OXY','Occidental','Occidental Petroleum',['OXY'],0,'Oil & Gas Exploration & Production'] ] },
+  { k: 'ind', name: 'Industrials', short: 'Industrials', color: '#4F5D6B', about: 'an airline and building products', ents: [
+    ['DAL','Delta','Delta Air Lines',['DAL'],12.4,'Passenger Airlines'],['LPX','La-Pacific','Louisiana-Pacific',['LPX'],0,'Building Products'] ] },
+  { k: 'health', name: 'Health Care', short: 'Health', color: '#A23B62', about: 'kidney dialysis services', ents: [
+    ['DVA','DaVita','DaVita',['DVA'],0,'Health Care Services'] ] },
+  { k: 'disc', name: 'Consumer Discretionary', short: 'Disc.', color: '#56661F', about: 'homebuilders and a department store', ents: [
+    ['LEN','Lennar','Lennar',['LEN','LEN.B'],98,'Homebuilding'],['NVR','NVR','NVR',['NVR'],0,'Homebuilding'],['DHI','DR Horton','D.R. Horton',['DHI'],0,'Homebuilding'],['M','Macy\u2019s','Macy\u2019s',['M'],2.6,'Broadline Retail'] ] },
+  { k: 'mat', name: 'Materials', short: 'Mat.', color: '#7A5A3A', about: 'a steel maker', ents: [
+    ['NUE','Nucor','Nucor',['NUE'],-14.9,'Steel'] ] }
+];
+var ENT = {};
+SECTORS.forEach(function (s) {
+  s.tk = [];
+  s.ents = s.ents.map(function (e) {
+    var v = e[3].reduce(function (a, t) { return a + STK[t].v; }, 0);
+    var sh = e[3].reduce(function (a, t) { return a + STK[t].s; }, 0);
+    var o = { id: e[0], short: e[1], name: e[2], tk: e[3], q3: e[4], sub: e[5], v: v, sh: sh, w: v / TOTAL * 100, sec: s };
+    s.tk = s.tk.concat(e[3]); ENT[o.id] = o; return o;
+  }).sort(function (a, b) { return b.v - a.v; });
+  s.v = s.ents.reduce(function (a, e) { return a + e.v; }, 0);
+  s.w = s.v / TOTAL * 100;
+});
+SECTORS.sort(function (a, b) { return b.v - a.v; });
+var ALL_TK = Object.keys(STK);
+
+function nf(x, d) { return x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+function money(b) { return b >= 1 ? '$' + nf(b, b >= 10 ? 0 : 1) + ' billion' : '$' + nf(b * 1000, 0) + ' million'; }
+function moneyShort(b) { return b >= 1 ? '$' + nf(b, b >= 10 ? 0 : 1) + 'B' : (b >= 0.001 ? '$' + nf(b * 1000, 0) + 'M' : '<$1M'); }
+function signed(x, d) { return (x >= 0 ? '+' : '−') + nf(Math.abs(x), d) + '%'; }
+function mix(hex, t) {
+  var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  var f = function (c) { return Math.round(t >= 0 ? c + (255 - c) * t : c * (1 + t)); };
+  return '#' + [f(r), f(g), f(b)].map(function (c) { return c.toString(16).padStart(2, '0'); }).join('');
+}
+function heat(c) {
+  if (c >= 0.8) return ['#174A8C', '#FFFFFF'];
+  if (c >= 0.25) return ['#2F66AE', '#FFFFFF'];
+  if (c > -0.25) return ['#DCE0E6', '#16181D'];
+  if (c > -0.8) return ['#C0622E', '#FFFFFF'];
+  return ['#8A3510', '#FFFFFF'];
+}
+function share(w) { var p = Math.round(w); return p >= 1 ? '$' + p + ' of every $100' : 'under $1 of every $100'; }
+function action(q) { return q === 'new' ? 'bought for the first time' : (q > 0 ? 'bought more (' + signed(q, 0) + ' shares)' : (q < 0 ? 'sold some (' + signed(q, 0) + ' shares)' : 'no buying or selling')); }
+function mark(q) { return q === 'new' ? ['★', '#16181D'] : (q > 0 ? ['▲', '#1F5FAD'] : (q < 0 ? ['▼', '#9A3F12'] : ['', '#16181D'])); }
+var C = 300;
+function pt(r, a) { return [C + r * Math.sin(a), C - r * Math.cos(a)]; }
+function arc(r0, r1, a0, a1) {
+  if (a1 - a0 >= Math.PI * 2 - 1e-6) a1 = a0 + Math.PI * 2 - 1e-4;
+  var lg = a1 - a0 > Math.PI ? 1 : 0, p0 = pt(r1, a0), p1 = pt(r1, a1), p2 = pt(r0, a1), p3 = pt(r0, a0);
+  return 'M' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) + 'A' + r1 + ' ' + r1 + ' 0 ' + lg + ' 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) +
+    'L' + p2[0].toFixed(2) + ' ' + p2[1].toFixed(2) + 'A' + r0 + ' ' + r0 + ' 0 ' + lg + ' 0 ' + p3[0].toFixed(2) + ' ' + p3[1].toFixed(2) + 'Z';
+}
+var R = { i0: 214, i1: 272, o0: 114, o1: 208, m: 101 };
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var prices = {}, series = {};
+    ALL_TK.forEach(function (t) {
+      var b = STK[t].base, p = b, a = [];
+      for (var i = 0; i < 40; i++) { p = p * (1 + (Math.random() - 0.5) * 0.005 + (b / p - 1) * 0.03); a.push(p); }
+      prices[t] = p; series[t] = a;
+    });
+    this.state = { prices: prices, series: series, drill: null, sel: null, hover: null, mode: 'industry', now: new Date() };
+  }
+  componentDidMount() { this.timer = setInterval(() => this.tick(), 1500); }
+  componentWillUnmount() { clearInterval(this.timer); }
+  tick() {
+    if (this.props.liveFeed === false) { this.setState({ now: new Date() }); return; }
+    var prices = Object.assign({}, this.state.prices), series = Object.assign({}, this.state.series);
+    ALL_TK.forEach(function (t) {
+      var b = STK[t].base, p = prices[t];
+      p = p * (1 + (Math.random() - 0.5) * 0.004 + (b / p - 1) * 0.02);
+      prices[t] = p;
+      var a = series[t].concat([p]); series[t] = a.length > 60 ? a.slice(a.length - 60) : a;
+    });
+    this.setState({ prices: prices, series: series, now: new Date() });
+  }
+  renderVals() {
+    var st = this.state, self = this;
+    var liveOf = function (tk) { return tk.reduce(function (s, t) { return s + STK[t].s * st.prices[t] / 1000; }, 0); };
+    var baseOf = function (tk) { return tk.reduce(function (s, t) { return s + STK[t].v; }, 0); };
+    var chgOf = function (tk) { return (liveOf(tk) / baseOf(tk) - 1) * 100; };
+    var set = function (o) { return function () { self.setState(o); }; };
+    var drill = st.drill ? SECTORS.find(function (s) { return s.k === st.drill; }) : null;
+    var activeId = st.hover || st.sel;
+    var activeSec = activeId && activeId.indexOf('S:') === 0 ? activeId.slice(2) : (activeId && ENT[activeId] ? ENT[activeId].sec.k : null);
+
+    var inner = [], outer = [], innerLabels = [], outerLabels = [], marks = [];
+    var secs = drill ? [drill] : SECTORS, tot = drill ? drill.v : TOTAL;
+    var a = 0;
+    secs.forEach(function (s) {
+      var a0 = a, a1 = a + s.v / tot * Math.PI * 2; a = a1;
+      var sid = 'S:' + s.k;
+      inner.push({ d: arc(R.i0, R.i1, a0, a1), fill: mix(s.color, -0.2), op: activeSec && activeSec !== s.k ? 0.35 : 1,
+        click: drill ? set({ drill: null, sel: null, hover: null }) : set({ drill: s.k, sel: null, hover: null }), hover: set({ hover: sid }) });
+      var arcLen = (a1 - a0) * (R.i0 + R.i1) / 2, txt = arcLen > s.name.length * 8 + 24 ? s.name : (arcLen > s.short.length * 8 + 16 ? s.short : '');
+      if (txt) { var mid = (a0 + a1) / 2, m = pt((R.i0 + R.i1) / 2, mid), deg = mid * 180 / Math.PI; if (deg > 90 && deg < 270) deg += 180; innerLabels.push({ x: m[0].toFixed(1), y: m[1].toFixed(1), text: txt, rot: deg.toFixed(1) }); }
+      var b = a0;
+      s.ents.forEach(function (e, i) {
+        var e0 = b, e1 = b + e.v / tot * Math.PI * 2; b = e1;
+        var lit = !!drill || activeSec === s.k;
+        var col = lit ? [mix(s.color, i % 2 ? 0.28 : 0.08), '#FFFFFF'] : [i % 2 ? '#E6E8EC' : '#D3D7DE', '#16181D'];
+        var dim = activeId && activeId !== e.id && activeSec !== s.k;
+        if (activeId && ENT[activeId] && activeId !== e.id) dim = true;
+        outer.push({ d: arc(R.o0, R.o1, e0, e1), fill: col[0], op: dim ? 0.35 : 1, click: set({ sel: e.id, hover: null }), hover: set({ hover: e.id }) });
+        var span = e1 - e0;
+        if (span * 161 > e.short.length * 7 + 12) { var lp = pt((R.o0 + R.o1) / 2, (e0 + e1) / 2); outerLabels.push({ x: lp[0].toFixed(1), y: lp[1].toFixed(1), text: e.short, fill: col[1] }); }
+        var mk = mark(e.q3);
+        if (mk[0] && (span > 0.035 || drill)) { var mp = pt(R.m, (e0 + e1) / 2); marks.push({ x: mp[0].toFixed(1), y: mp[1].toFixed(1), sym: mk[0], fill: mk[1] }); }
+      });
+    });
+
+    // focus for centre + card
+    var focus;
+    if (activeId && ENT[activeId]) { var e = ENT[activeId]; focus = { kind: 'e', name: e.name, tk: e.tk, v: e.v, w: e.w, color: e.sec.color, e: e }; }
+    else if (activeSec || drill) { var s2 = activeSec ? SECTORS.find(function (x) { return x.k === activeSec; }) : drill; focus = { kind: 's', name: s2.name, tk: s2.tk, v: s2.v, w: s2.w, color: s2.color, s: s2 }; }
+    else focus = { kind: 'a', name: 'Whole portfolio', tk: ALL_TK, v: TOTAL, w: 100, color: '#16181D' };
+    var fc = chgOf(focus.tk);
+    var center = {
+      kicker: focus.kind === 'e' ? focus.e.sec.short : (focus.kind === 's' ? 'Sector' : 'Berkshire'),
+      name: focus.kind === 'e' ? focus.e.short === focus.e.name ? focus.name : focus.e.name.split(' (')[0] : focus.name,
+      value: moneyShort(focus.v),
+      share: focus.kind === 'a' ? '30 companies, 9 sectors' : share(focus.w),
+      chg: signed(fc, 2) + ' today', color: fc >= 0 ? '#1F5FAD' : '#9A3F12'
+    };
+
+    var n = st.series[ALL_TK[0]].length, ser = [];
+    for (var k = 0; k < n; k++) ser.push(focus.tk.reduce(function (s, t) { var arr = st.series[t]; return s + STK[t].s * arr[Math.min(k, arr.length - 1)] / 1000; }, 0));
+    var lo = Math.min.apply(null, ser.concat([focus.v])), hi = Math.max.apply(null, ser.concat([focus.v])), sp = hi - lo || 1;
+    var yOf = function (v) { return (55 - (v - lo) / sp * 50).toFixed(1); };
+    var card = { color: focus.color, chg: signed(fc, 2) + ' since 30 Sep', chgColor: fc >= 0 ? '#1F5FAD' : '#9A3F12',
+      points: ser.map(function (v, i) { return (i / Math.max(n - 1, 1) * 300).toFixed(1) + ',' + yOf(v); }).join(' '), baseY: yOf(focus.v), sparkAria: focus.name + ' value over the last few minutes' };
+    if (focus.kind === 'e') {
+      var en = focus.e;
+      Object.assign(card, { kicker: en.sec.name + ' · ' + en.sub, name: en.name,
+        line1: 'Berkshire owns ' + (en.sh >= 1 ? nf(en.sh, en.sh >= 10 ? 0 : 1) + ' million' : nf(Math.round(en.sh * 1e6), 0)) + ' shares, worth about ' + money(en.v) + ' on 30 Sep.',
+        line2: 'That is ' + share(en.w) + ' in the portfolio, and ' + Math.round(en.v / en.sec.v * 100) + '% of its ' + en.sec.name.toLowerCase() + ' money.',
+        footLabel: 'Last quarter:', foot: action(en.q3) });
+    } else if (focus.kind === 's') {
+      var sx = focus.s, ch = sx.ents.filter(function (x) { return x.q3 !== 0; }).length;
+      Object.assign(card, { kicker: 'GICS sector', name: sx.name,
+        line1: (sx.ents.length === 1 ? 'One company' : sx.ents.length + ' companies') + ' in ' + sx.about + ', worth ' + money(sx.v) + (sx.ents.length === 1 ? '.' : ' together.'),
+        line2: 'That is ' + share(sx.w) + (sx.ents.length === 1 ? ': ' + sx.ents[0].name + '.' : '. The biggest is ' + sx.ents[0].name.split(' (')[0] + '.'),
+        footLabel: 'Last quarter:', foot: ch ? ch + ' of ' + sx.ents.length + ' companies changed' : 'no buying or selling' });
+    } else {
+      Object.assign(card, { kicker: 'Overview', name: 'Whole portfolio',
+        line1: 'Berkshire holds 30 US companies worth $304 billion. Financials and Information Technology together make up more than half.',
+        line2: 'Hover over or click any slice to see what Berkshire owns and how it is doing today.',
+        footLabel: 'Last quarter:', foot: '1 new, 4 bought more, 5 sold some' });
+    }
+
+    var list, listTitle;
+    if (drill) {
+      listTitle = drill.name + ': ' + (drill.ents.length === 1 ? '1 company' : drill.ents.length + ' companies');
+      list = drill.ents.map(function (e) { var c = chgOf(e.tk), mk = mark(e.q3);
+        return { name: e.name, color: drill.color, bar: (e.v / drill.ents[0].v * 100).toFixed(1), value: moneyShort(e.v), chg: signed(c, 1), chgColor: c >= 0 ? '#1F5FAD' : '#9A3F12', mark: mk[0], markColor: mk[1],
+          on: st.sel === e.id ? 'true' : 'false', bg: st.sel === e.id ? '#EAF0F7' : '#FFFFFF', click: set({ sel: e.id }), hover: set({ hover: e.id }) }; });
+    } else {
+      listTitle = '9 GICS sectors, biggest first';
+      list = SECTORS.map(function (s) { var c = chgOf(s.tk);
+        return { name: s.name, color: s.color, bar: (s.w / SECTORS[0].w * 100).toFixed(1), value: moneyShort(s.v), chg: signed(c, 1), chgColor: c >= 0 ? '#1F5FAD' : '#9A3F12', mark: '›', markColor: '#555B66',
+          on: 'false', bg: '#FFFFFF', click: set({ drill: s.k, sel: null, hover: null }), hover: set({ hover: 'S:' + s.k }) }; });
+    }
+
+    var tc = chgOf(ALL_TK), tl = liveOf(ALL_TK);
+    var ents = Object.keys(ENT).map(function (id) { var en = ENT[id]; return { e: en, d: liveOf(en.tk) - en.v }; });
+    ents.sort(function (x, y) { return Math.abs(y.d) - Math.abs(x.d); });
+    var top8 = ents.slice(0, 8), mx = Math.abs(top8[0].d) || 1;
+    var dm = function (d) { var a = Math.abs(d); return (d >= 0 ? '+' : '\u2212') + (a >= 1 ? '$' + nf(a, 2) + 'B' : '$' + nf(a * 1000, 0) + 'M'); };
+    var movers = top8.map(function (x) { var w = (Math.abs(x.d) / mx * 80).toFixed(1);
+      return { name: x.e.name.split(' (')[0], color: x.e.sec.color, neg: x.d < 0 ? w : 0, pos: x.d >= 0 ? w : 0, negLabel: x.d < 0 ? dm(x.d) : '', posLabel: x.d >= 0 ? dm(x.d) : '',
+        aria: x.e.name + ': ' + dm(x.d) + ' today', click: set({ sel: x.e.id, hover: null, drill: st.drill && st.drill !== x.e.sec.k ? null : st.drill }) }; });
+    return {
+      clock: st.now.toLocaleTimeString('en-GB'),
+      totChg: signed(tc, 2), totColor: tc >= 0 ? '#9DBEEA' : '#F0A47A',
+      totSentence: 'today: the portfolio is ' + (tc >= 0 ? 'up' : 'down') + ' about ' + moneyShort(Math.abs(tl - TOTAL)) + ' since 30 Sep',
+      legend: SECTORS.map(function (sg) { var on = st.drill === sg.k;
+        return { name: sg.name, color: sg.color, pct: nf(sg.w, 1) + '%', on: on ? 'true' : 'false', bg: on ? '#F4F2EC' : 'transparent',
+          op: (activeSec && activeSec !== sg.k) || (drill && !on) ? 0.45 : 1,
+          click: on ? set({ drill: null, sel: null, hover: null }) : set({ drill: sg.k, sel: null, hover: null }), hover: set({ hover: 'S:' + sg.k }) }; }),
+      movers: movers, moversTotal: dm(tl - TOTAL) + ' (' + signed(tc, 2) + ')', moversTotalColor: tc >= 0 ? '#1F5FAD' : '#9A3F12',
+      inner: inner, outer: outer, innerLabels: innerLabels, outerLabels: outerLabels, marks: marks,
+      center: center, card: card, list: list, listTitle: listTitle,
+      drilled: !!drill, drillName: drill ? drill.name : '', crumbBg: drill ? '#F4F2EC' : 'transparent',
+      goAll: set({ drill: null, sel: null, hover: null }), clearHover: set({ hover: null }),
+      modeInd: set({ mode: 'industry' }), modeToday: set({ mode: 'today' }),
+      isInd: st.mode === 'industry' ? 'true' : 'false', isToday: st.mode === 'today' ? 'true' : 'false',
+      segA: st.mode === 'industry' ? '#FFFFFF' : 'transparent', segB: st.mode === 'today' ? '#FFFFFF' : 'transparent',
+      showHeatLegend: st.mode === 'today',
+      chartAria: drill ? 'Sunburst chart of ' + drill.name + ' holdings' : 'Sunburst chart: 9 GICS sectors and their companies, sized by money invested'
+    };
+  }
+}
+</script>
+</body>
+</html>
