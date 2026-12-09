@@ -1,11 +1,13 @@
 import { z } from 'zod'
 
 const Env = z.object({
-  VITE_API_URL: z.url(),
+  // Optional until the holdings come from an API instead of the data package.
+  VITE_API_URL: z.url().optional(),
   VITE_USE_MOCKS: z
     .enum(['true', 'false'])
     .default('false')
     .transform((value) => value === 'true'),
+  BASE_URL: z.string().default('/'),
 })
 
 // Fail fast at startup with a readable error instead of `undefined` deep in the app.

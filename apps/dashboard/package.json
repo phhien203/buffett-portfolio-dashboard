@@ -12,8 +12,15 @@
     "e2e:install": "playwright install --with-deps chromium"
   },
   "dependencies": {
+    "@buffett/data": "catalog:",
+    "@buffett/price-feed": "catalog:",
+    "@buffett/viz": "catalog:",
+    "@fontsource/be-vietnam-pro": "catalog:",
+    "@fontsource/jetbrains-mono": "catalog:",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",
+    "@tanstack/react-store": "catalog:",
+    "@tanstack/store": "catalog:",
     "clsx": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",

@@ -1,9 +1,6 @@
-import { http, HttpResponse } from 'msw/http'
+import type { RequestHandler } from 'msw'
 
-// Default happy-path handlers shared by the dev mock worker and the test server.
-// Tests override per-case with `server.use(...)`.
-export const handlers = [
-  http.get('*/health', () =>
-    HttpResponse.json({ status: 'ok', version: '1.0.0' }),
-  ),
-]
+// Default handlers shared by the dev mock worker and the test server. The
+// holdings ship with @buffett/data, so nothing is mocked yet; add handlers
+// here once the data comes from an API.
+export const handlers: RequestHandler[] = []
