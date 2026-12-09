@@ -1,0 +1,23 @@
+{
+  "name": "@buffett/viz",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vp test"
+  },
+  "dependencies": {
+    "d3-hierarchy": "catalog:",
+    "d3-interpolate": "catalog:",
+    "d3-shape": "catalog:"
+  },
+  "devDependencies": {
+    "@types/d3-hierarchy": "catalog:",
+    "@types/d3-interpolate": "catalog:",
+    "@types/d3-shape": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}
