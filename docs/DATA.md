@@ -1,6 +1,6 @@
 # Data — provenance and rules
 
-File: `data/holdings-2026q3.json` (move into `packages/data/` when scaffolding).
+File: `packages/data/src/holdings-2026q3.json`, loaded and validated by `loadHoldings()` in `@buffett/data`.
 
 ## Provenance
 

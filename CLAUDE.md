@@ -13,12 +13,11 @@ spec is in `docs/SPEC.md` and the data rules are in `docs/DATA.md`. Read both be
 ## Stack (fixed: do not substitute)
 
 - **React + TypeScript** (strict mode)
-- **Vite+** (`vp` CLI: dev, check, test, build, run) as the single toolchain. Vite+ is in beta,
-  so read the current docs at https://github.com/voidzero-dev/vite-plus before you scaffold and
-  confirm each command with `vp help`. Configure lint and format in `vite.config.ts` through
-  `vite-plus` instead of separate ESLint or Prettier configs.
-- **pnpm workspace monorepo** (`pnpm-workspace.yaml`). Use `vp create` to scaffold if it
-  supports a monorepo with pnpm. Otherwise set up pnpm workspaces by hand and run tasks with `vp run`.
+- **Vite+** (`vp` CLI: dev, check, test, build, run) as the single toolchain (scaffolded on
+  vite-plus 1.10). Confirm commands with `vp help`. Lint and format live in the root
+  `vite.config.ts` through `vite-plus`; never add separate ESLint or Prettier configs.
+- **pnpm 12 workspace monorepo** with a strict, exact-pinned catalog in `pnpm-workspace.yaml`.
+  Add dependencies with `pnpm add <pkg> --filter <package>` so they land in the catalog.
 - **TanStack**
   - `@tanstack/react-router`: URL state. Search params `?sector=<id>&company=<entityId>`
     let a drilled or selected view be shared or bookmarked.
@@ -48,7 +47,7 @@ Keep `data`, `price-feed` and `viz` framework-light and unit-tested with `vp tes
 
 ## Non-negotiable rules
 
-1. **No invented data.** Every number comes from `data/holdings-2026q3.json` or is computed
+1. **No invented data.** Every number comes from `packages/data/src/holdings-2026q3.json` or is computed
    from it. If something is missing, show a visible placeholder and leave a TODO. Never make up a value.
 2. **Live prices are simulated** until a real feed is wired in. The UI must say "Live (simulated)".
    Keep the `PriceFeed` interface so a real provider can replace the simulation without UI changes.
@@ -60,14 +59,14 @@ Keep `data`, `price-feed` and `viz` framework-light and unit-tested with `vp tes
    blue and orange, never red and green.
 6. Respect `prefers-reduced-motion` for the zoom transition.
 
-## Commands (verify with `vp help`)
+## Commands
 
-- `vp install`: install dependencies
-- `vp dev`: dev server
-- `vp check`: format, lint and type-check
-- `vp test`: unit tests (Vitest)
-- `vp build`: production build
-- `vp run <task> -r`: run a task across the workspace
+See AGENTS.md. Notes for this repo:
+
+- Browser-mode tests and Playwright need Chromium (`vp run -r e2e:install`). Where it can't be
+  downloaded, point both at an installed Chrome: `CHROME_PATH=/usr/bin/google-chrome vp run -r test`.
+- `BASE_PATH=/buffett-portfolio-dashboard/` builds for GitHub Pages (`.github/workflows/deploy.yml`).
+- Share classes of one issuer are merged, so the UI shows 27 companies for the 30 reported positions.
 
 ## Definition of done
 
